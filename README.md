@@ -16,3 +16,34 @@ An IoT-based fan controller that lets users adjust fan levels through physical b
 
 </div>
 
+---
+## 📖 Project Overview
+
+The **Voice-Controlled Smart Fan** is an IoT project developed using an ESP32-WROOM-32 (AZ-Delivery DevKit V4).
+
+It allows users to control a fan through four physical buttons or a web interface with speed controls and browser-based voice commands.
+
+The firmware is written in **C using ESP-IDF** and uses **FreeRTOS** to organize button handling, fan control, and cloud communication into separate tasks.
+
+Firebase Realtime Database serves as the communication bridge between the ESP32 and the website, keeping the requested and reported fan levels synchronized.
+
+This project is based on Chapter 12 of *Internet of Things with ESP32* by Packt Publishing. The original cloud implementation was adapted to use Firebase and browser speech recognition instead of AWS IoT Core, Lambda, and Alexa.
+
+
+### 🔄 Original Book vs. This Project
+
+| Original Book | This Project |
+|---|---|
+| ESP-IDF firmware | Arduino framework with PlatformIO |
+| AWS IoT Core Thing Shadow | Firebase Realtime Database |
+| Lambda and Alexa skill | Web interface with browser speech recognition |
+| Logic converter and three relays | Relay modules connected directly to ESP32 GPIO pins |
+
+### ☁️ Firebase Data Structure
+
+The system uses two database paths to keep the fan command and actual device status organized:
+
+| Database Path | Purpose |
+|---|---|
+| `/fan/desired` | Stores the requested fan level |
+| `/fan/reported` | Stores the fan level reported by the ESP32 |
