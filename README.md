@@ -47,3 +47,13 @@ The system uses two database paths to keep the fan command and actual device sta
 |---|---|
 | `/fan/desired` | Stores the requested fan level |
 | `/fan/reported` | Stores the fan level reported by the ESP32 |
+
+---
+## ✨ Features
+
+- **Fan Control:** Four physical buttons and four fan speed levels (Off, Low, Normal, and High).
+- **Web Interface:** Control fan levels through buttons and browser-based voice commands.
+- **Firebase Integration:** Realtime synchronization of desired and reported fan levels.
+- **FreeRTOS:** Separate tasks for button handling, fan control, and cloud communication.
+- **Relay Control:** Active-low relay switching with break-before-make operation.
+- **Wi-Fi and HTTPS:** Secure communication between the ESP32 and Firebase.
