@@ -57,3 +57,14 @@ The system uses two database paths to keep the fan command and actual device sta
 - **FreeRTOS:** Separate tasks for button handling, fan control, and cloud communication.
 - **Relay Control:** Active-low relay switching with break-before-make operation.
 - **Wi-Fi and HTTPS:** Secure communication between the ESP32 and Firebase.
+
+---
+## 🎯 Project Objectives
+
+- Develop an ESP32-based fan control system using ESP-IDF.
+- Apply FreeRTOS tasks and queues for organized firmware execution.
+- Control relay modules through GPIO pins.
+- Connect the ESP32 to Firebase using HTTPS.
+- Synchronize fan commands and status between the device and website.
+- Implement browser-based voice control using the Web Speech API.
+- Practice embedded-system debugging and IoT integration.
