@@ -521,3 +521,18 @@ The following tests were performed based on the project's hardware testing recor
 - **Internet requirement:** Web and cloud-based control require Wi-Fi and Firebase connectivity.
 - **Hardware testing:** Relay switching was tested, but no actual fan or mains voltage was connected.
 - **No automated unit tests:** The project currently focuses on hardware and functional testing.
+
+---
+
+## 🚀 Future Improvements
+
+Possible improvements for future development include:
+
+- Add automated unit tests for fan control and command handling.
+- Perform static code analysis to check code quality.
+- Add Firebase Hosting for easier web access.
+- Improve cloud communication for faster command updates.
+- Add Alexa integration as an alternative voice control method.
+- Connect an actual fan using an appropriate and safely isolated switching circuit.
+
+---
