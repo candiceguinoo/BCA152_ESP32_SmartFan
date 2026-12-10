@@ -148,6 +148,9 @@ All components were assembled and tested using actual hardware. No simulation wa
 | Breadboard | 1 | Used for circuit assembly |
 | Jumper Wires | As needed | Used for component connections |
 
+> **Power Configuration:** Both relay modules receive power through the ESP32 VIN pin. All components share a common GND connection.
+
+
 ### 📍 GPIO Pin Configuration
 
 | ESP32 Pin | Connection | Function |
