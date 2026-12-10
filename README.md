@@ -376,13 +376,31 @@ Sign in using the Firebase web account to control the fan through the web button
 
 ---
 
-## 🖥️ Running the Wokwi Simulation (to be replace)
+## 📸 Project Documentation
 
-**Wokwi was not used in this project.**
+### 1. Button 1 – Fan Speed 0
 
-The system was assembled and tested using physical components, including the ESP32, push buttons, and relay modules.
+**Button Press**
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/06b42496-2fd6-4ce8-af67-48a9f358cc60"
+    alt="Button 1 pressed to select fan speed 0"
+    width="550"
+  />
+</p>
 
-Hardware operation can be checked through the physical buttons, serial monitor, Firebase Realtime Database, and web interface.
+**Terminal Output**
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/62a80a00-f7e5-4ad2-bc21-747ba7856346"
+    alt="Terminal output showing the result of selecting fan speed 0"
+    width="800"
+  />
+</p>
+
+**Firebase – Desired and Reported States**
+
+<!-- Add your Firebase screenshot here -->
 
 ---
 ## 🔍 Static Code Analysis
