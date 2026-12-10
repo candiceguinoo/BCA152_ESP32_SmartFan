@@ -215,3 +215,16 @@ All components were assembled and tested using actual hardware. No simulation wa
 | GPIO33 | Module A IN2 | Normal relay |
 | GPIO25 | Module B IN1 | High relay |
 | GND | Common GND rail | Shared ground |
+
+### ⚡ Hardware Notes
+
+- Both relay modules receive 5 V through their VCC pins.
+- All buttons connect between their assigned GPIO pins and GND.
+- Internal ESP32 pull-up resistors are enabled, so external pull-up resistors are not required.
+- The relay modules use active-low inputs.
+- Module B IN2 is not used.
+- All components share a common ground.
+
+**Safety Note:** No actual fan or mains voltage was connected during testing. Only the relay switching behavior was verified.
+
+---
