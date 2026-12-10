@@ -190,3 +190,16 @@ The firmware also checks for pending physical button commands before applying a 
 
 ---
 
+## 🔌 Hardware Components
+
+All components were assembled and tested using actual hardware. No simulation was used.
+
+| Component | Quantity | Description |
+|---|---:|---|
+| ESP32 WROOM-32 | 1 | AZ-Delivery DevKit V4 development board |
+| Push Buttons | 4 | Buttons for fan speed selection |
+| 2-Channel Relay Module | 1 | Controls two fan speed levels |
+| 1-Channel Relay Module | 1 | Controls one fan speed level |
+| Breadboard | 1 | Used for circuit assembly |
+| Jumper Wires | As needed | Used for component connections |
+
