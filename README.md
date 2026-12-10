@@ -214,6 +214,7 @@ All components were assembled and tested using actual hardware. No simulation wa
 | GPIO32 | Module A IN1 | Low relay |
 | GPIO33 | Module A IN2 | Normal relay |
 | GPIO25 | Module B IN1 | High relay |
+| VIN | Relay Modules VCC | Power supply for the relay modules |
 | GND | Common GND rail | Shared ground |
 
 ### ⚡ Hardware Notes
