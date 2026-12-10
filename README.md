@@ -133,8 +133,7 @@ flowchart LR
 | `fan_task` | 5 | 4096 B | Controls the relay modules and updates the current fan level. |
 | `cloud_task` | 4 | 12288 B | Handles Wi-Fi, SNTP, Firebase authentication, publishing, and polling. |
 
-## 🔌 Hardware Components
-
+---
 <p align="center">
   <img
     src="https://github.com/user-attachments/assets/7032852d-1c03-439b-af86-56b144f49dfc"
@@ -146,6 +145,8 @@ flowchart LR
 <p align="center">
   <em>Actual hardware setup of the ESP32 Smart Fan Controller.</em>
 </p>
+
+## 🔌 Hardware Components
 
 All components were assembled and tested using actual hardware. No simulation was used.
 
