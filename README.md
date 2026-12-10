@@ -511,3 +511,13 @@ The following tests were performed based on the project's hardware testing recor
 | Active-low relay handling | Required because the relay modules activate when their input is LOW. |
 | FreeRTOS tasks and queues | Separated button reading, relay control, and cloud communication. |
 | Credentials excluded from Git | Prevents Wi-Fi and Firebase credentials from being exposed publicly. |
+
+---
+
+## ⚠️ Limitations
+
+- **No Alexa integration:** Voice control is available through the browser only.
+- **Browser compatibility:** Voice recognition is intended for supported browsers such as Chrome and Edge.
+- **Internet requirement:** Web and cloud-based control require Wi-Fi and Firebase connectivity.
+- **Hardware testing:** Relay switching was tested, but no actual fan or mains voltage was connected.
+- **No automated unit tests:** The project currently focuses on hardware and functional testing.
