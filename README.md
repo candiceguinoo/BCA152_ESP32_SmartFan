@@ -203,3 +203,15 @@ All components were assembled and tested using actual hardware. No simulation wa
 | Breadboard | 1 | Used for circuit assembly |
 | Jumper Wires | As needed | Used for component connections |
 
+### 📍 GPIO Pin Configuration
+
+| ESP32 Pin | Connection | Function |
+|---|---|---|
+| GPIO19 | Button 1 | Off |
+| GPIO18 | Button 2 | Low (33%) |
+| GPIO5 | Button 3 | Normal (66%) |
+| GPIO21 | Button 4 | High (100%) |
+| GPIO32 | Module A IN1 | Low relay |
+| GPIO33 | Module A IN2 | Normal relay |
+| GPIO25 | Module B IN1 | High relay |
+| GND | Common GND rail | Shared ground |
