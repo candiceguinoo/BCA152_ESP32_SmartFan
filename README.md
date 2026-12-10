@@ -83,3 +83,61 @@ flowchart LR
     ESP32 <-->|Wi-Fi / HTTPS REST| Firebase[Firebase Realtime Database]
     Web[Web Interface<br/>Buttons and Voice] <-->|HTTPS| Firebase
 ```
+---
+### How It Works
+
+1. **Physical Buttons** – Users can select the desired fan speed directly using the buttons.
+2. **ESP32 Firmware** – Processes commands and controls the relay modules.
+3. **Relay Modules** – Switch the corresponding fan speed level.
+4. **Firebase** – Stores the requested and reported fan levels.
+5. **Web Interface** – Allows users to control the fan through buttons or voice commands.
+
+### ☁️ Firebase Data Structure
+
+Firebase stores two important values:
+
+| Data | Description |
+|---|---|
+| `/fan/desired` | Fan level requested by the user. |
+| `/fan/reported` | Actual fan level applied by the ESP32. |
+
+The ESP32 uses the Firebase REST API for authentication, reading commands, and publishing updates.
+
+The ESP32 uses the Firebase REST API for authentication, reading commands, and publishing updates.
+
+### 🔌 Fan Speed Mapping
+
+| Fan Level | Active Relay |
+|---|---|
+| Off (0%) | None |
+| Low (33%) | Module A – Relay 1 |
+| Normal (66%) | Module A – Relay 2 |
+| High (100%) | Module B – Relay 1 |
+
+**Note:** A physical button press updates both `desired` and `reported` values to prevent older cloud commands from overriding manual changes.
+
+---
+## ⚙️ FreeRTOS Architecture
+
+The project uses three FreeRTOS tasks to separate button handling, fan control, and cloud communication. This allows the physical controls to remain responsive even while the ESP32 communicates with Firebase.
+
+### Task Architecture Diagram
+
+```mermaid
+flowchart LR
+    BT[button_task] -->|fan_cmd_t| CQ[(fan_cmd_queue)]
+    CT[cloud_task] -->|Cloud Commands| CQ
+    CQ --> FT[fan_task]
+    FT -->|GPIO Signals| R[Relay Modules]
+    FT -->|Updated Level| PQ[(fan_pub_queue)]
+    PQ --> CT
+    WE[Wi-Fi Event Handler] -->|WIFI_UP_BIT| CT
+```
+### 📋 FreeRTOS Tasks
+
+| Task | Priority | Stack Size | Responsibility |
+|---|---:|---:|---|
+| `button_task` | 5 | 4096 B | Reads four physical buttons every 10 ms and detects stable button presses. |
+| `fan_task` | 5 | 4096 B | Controls the relay modules and updates the current fan level. |
+| `cloud_task` | 4 | 12288 B | Handles Wi-Fi, SNTP, Firebase authentication, publishing, and polling. |
+
