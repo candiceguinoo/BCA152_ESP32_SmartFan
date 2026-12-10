@@ -386,7 +386,7 @@ This test verifies that pressing Button 1 sets the fan speed to 0 and updates Fi
 
 <p align="center">
 
-**Terminal Output**
+<h4 align="center">Terminal Output</h4>
 
 </p>
 
@@ -404,7 +404,7 @@ This test verifies that pressing Button 1 sets the fan speed to 0 and updates Fi
 
 <p align="center">
 
-**Firebase Realtime Database**
+<h4 align="center">Firebase Realtime Database</h4>
 
 </p>
 
