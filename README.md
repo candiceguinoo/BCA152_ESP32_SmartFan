@@ -500,3 +500,14 @@ The following tests were performed based on the project's hardware testing recor
 
 **Note:** Testing verified relay switching and control behavior. No actual fan or mains voltage was connected.
 
+---
+## 🛠️ Engineering Decisions
+
+| Decision | Reason |
+|---|---|
+| Firebase Realtime Database | Used as an alternative to AWS cloud services. |
+| Browser voice recognition | Avoided the need for a separate voice recognition module or Alexa integration. |
+| Relay modules | Used to control the three fan speed outputs. |
+| Active-low relay handling | Required because the relay modules activate when their input is LOW. |
+| FreeRTOS tasks and queues | Separated button reading, relay control, and cloud communication. |
+| Credentials excluded from Git | Prevents Wi-Fi and Firebase credentials from being exposed publicly. |
