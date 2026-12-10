@@ -325,31 +325,41 @@ smart_fan/
 ---
 
 
+
 ## 📁 Repository Structure
 
-The main project files are organized as follows:
+The project is located in `ch12/smart_fan/`, which contains the ESP32 firmware, Firebase configuration, web interface, and supporting files.
 
 ```text
-smart_fan/
-├── platformio.ini          # PlatformIO configuration
-├── CMakeLists.txt          # ESP-IDF build configuration
-├── sdkconfig.defaults      # Default ESP-IDF settings
-├── include/
-│   └── secrets.h.example   # Wi-Fi and Firebase configuration template
-├── src/
-│   ├── main.c              # FreeRTOS tasks and fan control
-│   ├── cloud.c             # Firebase communication
-│   ├── cloud.h
-│   └── fan_common.h        # Shared fan definitions
-├── web/
-│   └── index.html          # Web and voice control interface
-├── docs/
-│   ├── images/             # Project screenshots and photos
-│   └── video/              # Demonstration video
-├── test/                   # Reserved for unit tests
-└── DEVLOG.md               # Development notes
+ESP32_SmartFan/
+├── README.md
+├── .gitignore
+├── smart_fan.fzz                # Circuit design file
+├── common/                      # Shared libraries and components
+├── ch12/
+│   └── smart_fan/
+│       ├── aws/                 # Original AWS-related files
+│       ├── include/
+│       │   ├── secrets.h.example
+│       │   └── README
+│       ├── lib/
+│       │   └── README
+│       ├── src/
+│       │   ├── main.c           # Main application and FreeRTOS tasks
+│       │   ├── cloud.c          # Firebase communication
+│       │   ├── cloud.h
+│       │   ├── fan_common.h     # Shared fan definitions
+│       │   └── CMakeLists.txt
+│       ├── web/
+│       │   └── index.html       # Web and voice control interface
+│       ├── test/
+│       │   └── README
+│       ├── platformio.ini       # PlatformIO configuration
+│       ├── CMakeLists.txt
+│       ├── sdkconfig.defaults
+│       ├── firebase.json
+│       └── DEVLOG.md
 ```
-
 ---
 
 ## 🚀 Getting Started
