@@ -51,12 +51,11 @@ The system uses two database paths to keep the fan command and actual device sta
 ---
 ## ✨ Features
 
-- **Fan Control:** Four physical buttons and four fan speed levels (Off, Low, Normal, and High).
-- **Web Interface:** Control fan levels through buttons and browser-based voice commands.
-- **Firebase Integration:** Realtime synchronization of desired and reported fan levels.
-- **FreeRTOS:** Separate tasks for button handling, fan control, and cloud communication.
-- **Relay Control:** Active-low relay switching with break-before-make operation.
-- **Wi-Fi and HTTPS:** Secure communication between the ESP32 and Firebase.
+- 🎛️ **Button Control** – Select Off, Low (33%), Normal (66%), or High (100%).
+- 🌐 **Web Control** – Change fan speed through a browser-based interface.
+- 🎤 **Voice Control** – Use browser voice recognition to select fan speed.
+- ☁️ **Firebase Integration** – Synchronize commands and fan status.
+- ⚙️ **FreeRTOS** – Manage button reading, fan control, and cloud communication through separate tasks.
 
 ---
 ## 🎯 Project Objectives
@@ -77,12 +76,38 @@ The system consists of four main components: physical buttons, ESP32 firmware, r
 ### System Architecture Diagram
 
 ```mermaid
-flowchart LR
-    Buttons[4 Physical Buttons] --> ESP32[ESP32 Firmware]
-    ESP32 -->|GPIO Signals| Relays[Relay Modules]
-    ESP32 <-->|Wi-Fi / HTTPS REST| Firebase[Firebase Realtime Database]
-    Web[Web Interface<br/>Buttons and Voice] <-->|HTTPS| Firebase
+flowchart TD
+    User[User]
+    Buttons[Physical Buttons]
+    Web[Web Interface]
+    Voice[Browser Voice Recognition]
+    Firebase[(Firebase Realtime Database)]
+    ESP32[ESP32 - ESP-IDF and FreeRTOS]
+    Relays[Relay Modules]
+    Fan[Fan Speed Outputs]
+
+    User --> Buttons
+    User --> Web
+    User --> Voice
+    Voice --> Web
+
+    Buttons --> ESP32
+    Web <-->|HTTPS| Firebase
+    Firebase <-->|HTTPS REST API| ESP32
+    ESP32 --> Relays
+    Relays --> Fan
 ```
+### Fan Speed Mapping
+
+| Fan Mode | Speed | Relay Output |
+|---|---:|---|
+| Off | 0% | All OFF |
+| Low | 33% | Low relay ON |
+| Normal | 66% | Normal relay ON |
+| High | 100% | High relay ON |
+
+> Only one speed relay is intended to be active at a time.
+
 ---
 ### How It Works
 
