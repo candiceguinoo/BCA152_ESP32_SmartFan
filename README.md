@@ -467,11 +467,36 @@ Sign in using the Firebase web account to control the fan through the web button
 
 ---
 
-## 🖥️ Running the Wokwi Simulation
+## 🖥️ Running the Wokwi Simulation (to be replace)
 
 **Wokwi was not used in this project.**
 
 The system was assembled and tested using physical components, including the ESP32, push buttons, and relay modules.
 
 Hardware operation can be checked through the physical buttons, serial monitor, Firebase Realtime Database, and web interface.
+
+---
+## 🔍 Static Code Analysis
+
+No static code analysis results are currently documented for this project.
+
+The firmware was built using PlatformIO and ESP-IDF.
+
+---
+## ✅ Functional Verification
+
+The following tests were performed based on the project's hardware testing records.
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Power-up | All relays remain OFF | Pass |
+| Physical button control | Correct fan level is selected | Pass |
+| Relay switching | Only the selected relay activates | Pass |
+| Relay operation | No buzzing sound during switching | Pass |
+| Web button control | Relays respond to web commands | Pass |
+| Physical-to-web synchronization | Web page displays the selected level | Pass |
+| Voice command: "set fan to 50" | Fan selects Normal (66%) | Pass |
+| Other voice commands | High, increase, and Off commands work | Pass |
+
+**Note:** Testing verified relay switching and control behavior. No actual fan or mains voltage was connected.
 
