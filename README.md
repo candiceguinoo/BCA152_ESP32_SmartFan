@@ -68,3 +68,18 @@ The system uses two database paths to keep the fan command and actual device sta
 - Synchronize fan commands and status between the device and website.
 - Implement browser-based voice control using the Web Speech API.
 - Practice embedded-system debugging and IoT integration.
+
+---
+## 🏗️ System Architecture
+
+The system consists of four main components: physical buttons, ESP32 firmware, relay modules, and a web application connected through Firebase.
+
+### System Architecture Diagram
+
+```mermaid
+flowchart LR
+    Buttons[4 Physical Buttons] --> ESP32[ESP32 Firmware]
+    ESP32 -->|GPIO Signals| Relays[Relay Modules]
+    ESP32 <-->|Wi-Fi / HTTPS REST| Firebase[Firebase Realtime Database]
+    Web[Web Interface<br/>Buttons and Voice] <-->|HTTPS| Firebase
+```
