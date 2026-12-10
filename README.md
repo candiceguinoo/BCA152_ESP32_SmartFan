@@ -324,3 +324,144 @@ smart_fan/
 
 ---
 
+
+## 📁 Repository Structure
+
+The main project files are organized as follows:
+
+```text
+smart_fan/
+├── platformio.ini          # PlatformIO configuration
+├── CMakeLists.txt          # ESP-IDF build configuration
+├── sdkconfig.defaults      # Default ESP-IDF settings
+├── include/
+│   └── secrets.h.example   # Wi-Fi and Firebase configuration template
+├── src/
+│   ├── main.c              # FreeRTOS tasks and fan control
+│   ├── cloud.c             # Firebase communication
+│   ├── cloud.h
+│   └── fan_common.h        # Shared fan definitions
+├── web/
+│   └── index.html          # Web and voice control interface
+├── docs/
+│   ├── images/             # Project screenshots and photos
+│   └── video/              # Demonstration video
+├── test/                   # Reserved for unit tests
+└── DEVLOG.md               # Development notes
+```
+
+---
+
+## 🚀 Getting Started
+
+### Requirements
+
+- ESP32 WROOM-32 and the hardware components listed above
+- Visual Studio Code with PlatformIO
+- A 2.4 GHz Wi-Fi connection
+- A Firebase project with Realtime Database enabled
+- Google Chrome or Microsoft Edge for browser voice control
+
+### 1. Configure Firebase
+
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Realtime Database**.
+3. Enable **Email/Password** under Firebase Authentication.
+4. Create accounts for the ESP32 and web interface.
+5. Register a web app to obtain the Firebase API key.
+
+Set the following Realtime Database rules:
+
+```json
+{
+  "rules": {
+    "fan": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}
+```
+
+These rules allow authenticated users to read and update the fan data.
+
+### 2. Configure the ESP32
+
+Copy `include/secrets.h.example` and rename the copy to `include/secrets.h`.
+
+Update the configuration with your:
+
+- Wi-Fi SSID and password
+- Firebase API key
+- Firebase Realtime Database host
+- ESP32 Firebase account email and password
+
+**Note:** Enter the database host without `https://` or a trailing slash. Do not upload `secrets.h` containing your credentials to GitHub.
+
+### 3. Configure the Web Interface
+
+Open `web/index.html` and replace `PASTE_YOUR_API_KEY` with your Firebase web API key.
+
+Make sure the web interface uses the same Firebase project as the ESP32.
+
+### 4. Connect the Hardware
+
+Connect the buttons and relay modules according to the **Pin Configuration** section.
+
+The relay modules are powered through the ESP32 VIN pin, with a shared GND connection.
+
+---
+
+## 🛠️ Building the Project
+
+Open the project folder in Visual Studio Code with PlatformIO installed.
+
+### 1. Build the Firmware
+
+Run the following command in the project terminal:
+
+```powershell
+pio run
+```
+
+### 2. Upload to ESP32
+
+Connect the ESP32 to your computer using a USB cable, then run:
+
+```powershell
+pio run -t upload
+```
+
+### 3. Monitor Serial Output
+
+```powershell
+pio device monitor
+```
+
+The serial monitor displays Wi-Fi connection, Firebase authentication, and fan control messages.
+
+### 4. Run the Web Interface
+
+From the project directory, start a local web server:
+
+```powershell
+cd web
+python -m http.server 8000
+```
+
+Open the following address in Chrome or Edge:
+
+**http://localhost:8000**
+
+Sign in using the Firebase web account to control the fan through the web buttons or voice commands.
+
+---
+
+## 🖥️ Running the Wokwi Simulation
+
+**Wokwi was not used in this project.**
+
+The system was assembled and tested using physical components, including the ESP32, push buttons, and relay modules.
+
+Hardware operation can be checked through the physical buttons, serial monitor, Firebase Realtime Database, and web interface.
+
