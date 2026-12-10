@@ -249,3 +249,10 @@ If a physical button is pressed while `cloud_task` is checking Firebase, the tas
 This prevents an older Firebase command from overriding a newer physical button selection.
 
 ---
+
+
+If a physical button is pressed while `cloud_task` is checking Firebase, the task checks `fan_pub_queue` before applying the value it just read.
+
+This prevents an older Firebase command from overriding a newer physical button selection.
+
+---
