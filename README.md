@@ -109,39 +109,6 @@ flowchart TD
 > Only one speed relay is intended to be active at a time.
 
 ---
-### How It Works
-
-1. **Physical Buttons** – Users can select the desired fan speed directly using the buttons.
-2. **ESP32 Firmware** – Processes commands and controls the relay modules.
-3. **Relay Modules** – Switch the corresponding fan speed level.
-4. **Firebase** – Stores the requested and reported fan levels.
-5. **Web Interface** – Allows users to control the fan through buttons or voice commands.
-
-### ☁️ Firebase Data Structure
-
-Firebase stores two important values:
-
-| Data | Description |
-|---|---|
-| `/fan/desired` | Fan level requested by the user. |
-| `/fan/reported` | Actual fan level applied by the ESP32. |
-
-The ESP32 uses the Firebase REST API for authentication, reading commands, and publishing updates.
-
-The ESP32 uses the Firebase REST API for authentication, reading commands, and publishing updates.
-
-### 🔌 Fan Speed Mapping
-
-| Fan Level | Active Relay |
-|---|---|
-| Off (0%) | None |
-| Low (33%) | Module A – Relay 1 |
-| Normal (66%) | Module A – Relay 2 |
-| High (100%) | Module B – Relay 1 |
-
-**Note:** A physical button press updates both `desired` and `reported` values to prevent older cloud commands from overriding manual changes.
-
----
 ## ⚙️ FreeRTOS Architecture
 
 The project uses three FreeRTOS tasks to separate button handling, fan control, and cloud communication. This allows the physical controls to remain responsive even while the ESP32 communicates with Firebase.
