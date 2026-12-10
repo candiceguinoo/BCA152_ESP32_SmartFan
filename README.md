@@ -278,6 +278,17 @@ stateDiagram-v2
 
 Any physical button press, web button selection, or supported voice command can request a change in fan speed. The `fan_task` processes the request and updates the relay outputs.
 
+### Cloud Connection State
+
+The cloud communication process also follows a sequence:
+
+1. **Wait for Wi-Fi** – Waits until the ESP32 connects to the wireless network.
+2. **Time Synchronization** – Synchronizes the device clock using SNTP.
+3. **Firebase Sign-In** – Authenticates the ESP32 with Firebase.
+4. **Ready** – Publishes fan updates and checks for new commands.
+5. **Reconnect** – Returns to the connection process when Wi-Fi is lost.
+
+This allows the ESP32 to manage cloud communication while keeping physical button control available.
 
 
 If a physical button is pressed while `cloud_task` is checking Firebase, the task checks `fan_pub_queue` before applying the value it just read.
