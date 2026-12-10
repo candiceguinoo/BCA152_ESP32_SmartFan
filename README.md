@@ -378,29 +378,47 @@ Sign in using the Firebase web account to control the fan through the web button
 
 ## 📸 Project Documentation
 
+## 🖥️ Project Documentation
+
 ### 1. Button 1 – Fan Speed 0
 
-**Button Press**
+This test verifies that pressing Button 1 sets the fan speed to 0 and updates Firebase accordingly.
+
+<p align="center">
+
+**Terminal Output**
+
+</p>
+
 <p align="center">
   <img
     src="https://github.com/user-attachments/assets/06b42496-2fd6-4ce8-af67-48a9f358cc60"
-    alt="Button 1 pressed to select fan speed 0"
-    width="550"
+    alt="Terminal log showing Button 1 pressed and fan level set to 0"
+    width="700"
   />
 </p>
 
-**Terminal Output**
+<p align="center">
+  <em>Terminal log confirming the fan level was set to 0 and published to Firebase.</em>
+</p>
+
+<p align="center">
+
+**Firebase Realtime Database**
+
+</p>
+
 <p align="center">
   <img
     src="https://github.com/user-attachments/assets/62a80a00-f7e5-4ad2-bc21-747ba7856346"
-    alt="Terminal output showing the result of selecting fan speed 0"
-    width="800"
+    alt="Firebase showing desired and reported fan values both set to 0"
+    width="700"
   />
 </p>
 
-**Firebase – Desired and Reported States**
-
-<!-- Add your Firebase screenshot here -->
+<p align="center">
+  <em>Firebase desired and reported values are both updated to 0.</em>
+</p>
 
 ---
 ## 🔍 Static Code Analysis
