@@ -141,3 +141,52 @@ flowchart LR
 | `fan_task` | 5 | 4096 B | Controls the relay modules and updates the current fan level. |
 | `cloud_task` | 4 | 12288 B | Handles Wi-Fi, SNTP, Firebase authentication, publishing, and polling. |
 
+### Task Responsibilities
+
+**1. `button_task`**
+
+- Reads the four physical buttons every 10 ms.
+- Uses software debounce to prevent false button presses.
+- Requires five consecutive stable samples (50 ms).
+- Sends a `fan_cmd_t` command to `fan_cmd_queue`.
+- Continues working even without Wi-Fi or Firebase connectivity.
+
+**2. `fan_task`**
+
+- Receives commands from `fan_cmd_queue`.
+- Switches all relays OFF before activating another relay.
+- Waits 50 ms before activating the selected relay.
+- Updates the current fan level.
+- Sends the latest level to `fan_pub_queue`.
+
+**3. `cloud_task`**
+
+- Waits for Wi-Fi connectivity through `WIFI_UP_BIT`.
+- Synchronizes system time using SNTP.
+- Authenticates with Firebase.
+- Publishes the current fan level.
+- Reads the desired fan level from Firebase.
+- Sends cloud commands to `fan_task` when an update is detected.
+- Reconnects and authenticates again when necessary.
+
+The cloud task has a larger stack because HTTPS and TLS operations require additional memory.
+
+---
+
+## 🔄 Inter-Task Communication
+
+The tasks communicate using FreeRTOS queues and an event group.
+
+| Mechanism | Communication | Purpose |
+|---|---|---|
+| `fan_cmd_queue` (8 items) | `button_task` and `cloud_task` → `fan_task` | Sends requests to change the fan level. |
+| `fan_pub_queue` (1 item) | `fan_task` → `cloud_task` | Stores the latest fan level for Firebase publishing. |
+| `WIFI_UP_BIT` | Wi-Fi event handler → `cloud_task` | Indicates Wi-Fi connection status. |
+| `s_level` and `fan_get_level()` | `fan_task` → `cloud_task` | Provides the current fan level. |
+
+**Important:** The publication queue uses `xQueueOverwrite()` because only the latest fan level needs to be published. Older values can be replaced.
+
+The firmware also checks for pending physical button commands before applying a cloud update. This prevents outdated Firebase values from overriding newer manual commands.
+
+---
+
