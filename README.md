@@ -249,6 +249,35 @@ If a physical button is pressed while `cloud_task` is checking Firebase, the tas
 This prevents an older Firebase command from overriding a newer physical button selection.
 
 ---
+## 🔁 State Machine
+
+The system uses a state machine to represent the current fan speed. The fan can be in one of four states: **Off, Low, Normal, or High**.
+
+### Fan State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> Off
+
+    Off --> Low : Level 33
+    Off --> Normal : Level 66
+    Off --> High : Level 100
+
+    Low --> Off : Level 0
+    Low --> Normal : Level 66
+    Low --> High : Level 100
+
+    Normal --> Off : Level 0
+    Normal --> Low : Level 33
+    Normal --> High : Level 100
+
+    High --> Off : Level 0
+    High --> Low : Level 33
+    High --> Normal : Level 66
+```
+
+Any physical button press, web button selection, or supported voice command can request a change in fan speed. The `fan_task` processes the request and updates the relay outputs.
+
 
 
 If a physical button is pressed while `cloud_task` is checking Firebase, the task checks `fan_pub_queue` before applying the value it just read.
