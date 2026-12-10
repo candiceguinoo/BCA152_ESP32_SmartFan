@@ -378,8 +378,6 @@ Sign in using the Firebase web account to control the fan through the web button
 
 ## 📸 Project Documentation
 
-## 🖥️ Project Documentation
-
 ### 1. Button 1 – Fan Speed 0
 
 This test verifies that pressing Button 1 sets the fan speed to 0 and updates Firebase accordingly.
@@ -516,7 +514,21 @@ This test verifies that pressing Button 4 sets the fan speed to 100 and updates 
   <em>Firebase desired and reported values are both updated to 100.</em>
 </p>
 
+### 🌐 Web Dashboard
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/10453b9c-ddf9-4a37-a565-d71d2974965f"
+    alt="ESP32 Smart Fan Controller web dashboard"
+    width="500"
+  />
+</p>
+
+<p align="center">
+  <em>— Web interface for controlling the fan speed and monitoring its current status. —</em>
+</p>
 ---
+
 ## 🔍 Static Code Analysis
 
 No static code analysis results are currently documented for this project.
