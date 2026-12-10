@@ -536,3 +536,22 @@ Possible improvements for future development include:
 - Connect an actual fan using an appropriate and safely isolated switching circuit.
 
 ---
+
+## 📚 References and Acknowledgments
+
+### References
+
+- *Internet of Things with ESP32* – Packt Publishing, Chapter 12.
+- [ESP-IDF Programming Guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/)
+- [Firebase Realtime Database Documentation](https://firebase.google.com/docs/database)
+- [Firebase Authentication Documentation](https://firebase.google.com/docs/auth)
+- [MDN Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
+- [PlatformIO Documentation](https://docs.platformio.org/)
+
+### Acknowledgments
+
+This project was based on Chapter 12 of *Internet of Things with ESP32* by Packt Publishing.
+
+AI assistants, including Claude and ChatGPT, were used for assistance with debugging, understanding concepts, and preparing the project documentation.
+
+All hardware connections, implementation, and testing were performed by the student.
