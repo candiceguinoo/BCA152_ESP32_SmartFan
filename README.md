@@ -299,35 +299,6 @@ This prevents an older Firebase command from overriding a newer physical button 
 
 ## 📁 Repository Structure
 
-The main project files are organized as follows:
-
-```text
-smart_fan/
-├── platformio.ini          # PlatformIO configuration
-├── CMakeLists.txt          # ESP-IDF build configuration
-├── sdkconfig.defaults      # Default ESP-IDF settings
-├── include/
-│   └── secrets.h.example   # Wi-Fi and Firebase configuration template
-├── src/
-│   ├── main.c              # FreeRTOS tasks and fan control
-│   ├── cloud.c             # Firebase communication
-│   ├── cloud.h
-│   └── fan_common.h        # Shared fan definitions
-├── web/
-│   └── index.html          # Web and voice control interface
-├── docs/
-│   ├── images/             # Project screenshots and photos
-│   └── video/              # Demonstration video
-├── test/                   # Reserved for unit tests
-└── DEVLOG.md               # Development notes
-```
-
----
-
-
-
-## 📁 Repository Structure
-
 The project is located in `ch12/smart_fan/`, which contains the ESP32 firmware, Firebase configuration, web interface, and supporting files.
 
 ```text
