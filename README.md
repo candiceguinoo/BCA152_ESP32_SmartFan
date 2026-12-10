@@ -165,130 +165,62 @@ All components were assembled and tested using actual hardware. No simulation wa
 | VIN | Relay Modules VCC | Power supply for the relay modules |
 | GND | Common GND rail | Shared ground |
 
-### ⚡ Hardware Notes
-
-- Both relay modules receive 5 V through their VCC pins.
-- All buttons connect between their assigned GPIO pins and GND.
-- Internal ESP32 pull-up resistors are enabled, so external pull-up resistors are not required.
-- The relay modules use active-low inputs.
-- Module B IN2 is not used.
-- All components share a common ground.
-
-**Safety Note:** No actual fan or mains voltage was connected during testing. Only the relay switching behavior was verified.
-
 ---
+
 ## 🧩 Task Design
 
-Each FreeRTOS task has a specific responsibility in the system.
+Each FreeRTOS task has a specific responsibility.
 
-### 1. `button_task`
+| Task | Responsibility |
+|---|---|
+| `button_task` | Reads and detects physical button presses. |
+| `fan_task` | Processes fan commands and controls relay outputs. |
+| `cloud_task` | Handles Wi-Fi connection and Firebase communication. |
 
-- Reads the four physical buttons every 10 milliseconds.
-- Uses software debounce to prevent accidental multiple readings from a single press.
-- A button state must remain stable for five consecutive samples (50 milliseconds) before it is accepted.
-- Sends a `fan_cmd_t` command with the source `SRC_BUTTON` to `fan_cmd_queue`.
-- Continues working even when Wi-Fi or Firebase is unavailable.
-
-### 2. `fan_task`
-
-- Waits for incoming commands from `fan_cmd_queue`.
-- Turns OFF all relay outputs before switching to another fan level.
-- Waits 50 milliseconds before activating the selected relay. This provides a break-before-make switching interval.
-- Activates the relay corresponding to the requested speed.
-- Stores the current fan level and sends the updated level to `fan_pub_queue`.
-
-This task is the **only task that directly controls the relay outputs**.
-
-### 3. `cloud_task`
-
-Handles communication between the ESP32 and Firebase.
-
-Its main operations are:
-
-1. Waits for the `WIFI_UP_BIT` event to confirm that Wi-Fi is connected.
-2. Synchronizes the device time using SNTP for HTTPS certificate verification.
-3. Publishes the current fan level to Firebase.
-4. Signs in to Firebase when the authentication token is missing or about to expire.
-5. Checks for updated fan commands from the web page.
-6. Sends a `SRC_CLOUD` command to `fan_task` when a new fan level is requested.
-7. Publishes updated fan levels to Firebase.
-
-The HTTPS connection is kept open between requests to avoid performing a new TLS handshake for every poll.
+> The `fan_task` manages the relay outputs to ensure that the selected fan mode is applied.
 
 ---
 
 ## 🔄 Inter-Task Communication
 
-The tasks communicate using FreeRTOS queues, an event group, and a shared variable.
+FreeRTOS queues and an event group allow tasks to exchange commands and connection status.
 
-| Mechanism | Communication | Purpose |
-|---|---|---|
-| `fan_cmd_queue` | `button_task` and `cloud_task` → `fan_task` | Sends requests to change the fan level. |
-| `fan_pub_queue` | `fan_task` → `cloud_task` | Sends the latest fan level for publishing to Firebase. |
-| `WIFI_UP_BIT` | Wi-Fi event handler → `cloud_task` | Indicates whether Wi-Fi is connected or disconnected. |
-| `s_level` and `fan_get_level()` | `fan_task` → `cloud_task` | Provides the current fan level. |
+| Mechanism | Purpose |
+|---|---|
+| `fan_cmd_queue` | Sends fan commands to `fan_task`. |
+| `fan_pub_queue` | Sends fan status updates to `cloud_task`. |
+| `WIFI_UP_BIT` | Indicates that Wi-Fi is connected and cloud communication can proceed. |
 
-### Queue Details
-
-- **`fan_cmd_queue`** stores up to 8 `fan_cmd_t` commands.
-- **`fan_pub_queue`** stores only 1 item and uses `xQueueOverwrite()` to keep the latest fan level.
-
-Only the newest published fan level matters, so older values can be overwritten.
-
-The `fan_task` is the only task that updates `s_level`, so a mutex is not needed for this shared variable.
-
-### Preventing Command Conflicts
-
-If a physical button is pressed while `cloud_task` is checking Firebase, the task checks `fan_pub_queue` before applying the value it just read.
-
-This prevents an older Firebase command from overriding a newer physical button selection.
+> This keeps button handling, fan control, and cloud communication separate.
 
 ---
 ## 🔁 State Machine
 
-The system uses a state machine to represent the current fan speed. The fan can be in one of four states: **Off, Low, Normal, or High**.
+The system uses fan states to determine which relay should be activated.
 
 ### Fan State Machine
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Off
+    [*] --> OFF
+    OFF --> LOW: Low command
+    OFF --> NORMAL: Normal command
+    OFF --> HIGH: High command
 
-    Off --> Low : Level 33
-    Off --> Normal : Level 66
-    Off --> High : Level 100
+    LOW --> NORMAL: Normal command
+    LOW --> HIGH: High command
+    LOW --> OFF: Off command
 
-    Low --> Off : Level 0
-    Low --> Normal : Level 66
-    Low --> High : Level 100
+    NORMAL --> LOW: Low command
+    NORMAL --> HIGH: High command
+    NORMAL --> OFF: Off command
 
-    Normal --> Off : Level 0
-    Normal --> Low : Level 33
-    Normal --> High : Level 100
-
-    High --> Off : Level 0
-    High --> Low : Level 33
-    High --> Normal : Level 66
+    HIGH --> NORMAL: Normal command
+    HIGH --> LOW: Low command
+    HIGH --> OFF: Off command
 ```
 
-Any physical button press, web button selection, or supported voice command can request a change in fan speed. The `fan_task` processes the request and updates the relay outputs.
-
-### Cloud Connection State
-
-The cloud communication process also follows a sequence:
-
-1. **Wait for Wi-Fi** – Waits until the ESP32 connects to the wireless network.
-2. **Time Synchronization** – Synchronizes the device clock using SNTP.
-3. **Firebase Sign-In** – Authenticates the ESP32 with Firebase.
-4. **Ready** – Publishes fan updates and checks for new commands.
-5. **Reconnect** – Returns to the connection process when Wi-Fi is lost.
-
-This allows the ESP32 to manage cloud communication while keeping physical button control available.
-
-
-If a physical button is pressed while `cloud_task` is checking Firebase, the task checks `fan_pub_queue` before applying the value it just read.
-
-This prevents an older Firebase command from overriding a newer physical button selection.
+> Each command changes the fan to the selected mode, with only the corresponding speed relay active.
 
 ---
 
