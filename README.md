@@ -420,6 +420,102 @@ This test verifies that pressing Button 1 sets the fan speed to 0 and updates Fi
   <em>Firebase desired and reported values are both updated to 0.</em>
 </p>
 
+### 2. Button 2 – Fan Speed 33
+
+This test verifies that pressing Button 2 sets the fan speed to 33 and updates Firebase accordingly.
+
+<h4 align="center">Terminal Output</h4>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/78c2c52e-c69a-4d0a-b3d2-0901e85477c0"
+    alt="Terminal output showing Button 2 pressed and fan level set to 33"
+    width="700"
+  />
+</p>
+
+<p align="center">
+  <em>Terminal log confirming the fan level was set to 33 and published to Firebase.</em>
+</p>
+
+<h4 align="center">Firebase Realtime Database</h4>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/7b94d1bc-b5f6-42a3-9680-61f03eb60d4d"
+    alt="Firebase showing desired and reported fan values set to 33"
+    width="700"
+  />
+</p>
+
+<p align="center">
+  <em>Firebase desired and reported values are both updated to 33.</em>
+</p>
+
+### 3. Button 3 – Fan Speed 66
+
+This test verifies that pressing Button 3 sets the fan speed to 66 and updates Firebase accordingly.
+
+<h4 align="center">Terminal Output</h4>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/48049447-b50d-46b2-9fb8-4979f0a83b92"
+    alt="Terminal output showing Button 3 pressed and fan level set to 66"
+    width="700"
+  />
+</p>
+
+<p align="center">
+  <em>Terminal log confirming the fan level was set to 66 and published to Firebase.</em>
+</p>
+
+<h4 align="center">Firebase Realtime Database</h4>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/33f294f6-d487-4849-9131-c270f2a0e4b6"
+    alt="Firebase showing desired and reported fan values set to 66"
+    width="700"
+  />
+</p>
+
+<p align="center">
+  <em>Firebase desired and reported values are both updated to 66.</em>
+</p>
+
+### 4. Button 4 – Fan Speed 100
+
+This test verifies that pressing Button 4 sets the fan speed to 100 and updates Firebase accordingly.
+
+<h4 align="center">Terminal Output</h4>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/2f6e7de0-6c0f-42f9-87fa-74eb0f13c891"
+    alt="Terminal output showing Button 4 pressed and fan level set to 100"
+    width="700"
+  />
+</p>
+
+<p align="center">
+  <em>Terminal log confirming the fan level was set to 100 and published to Firebase.</em>
+</p>
+
+<h4 align="center">Firebase Realtime Database</h4>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/4b3384bc-5838-44a6-abb2-1e03ab0f56f6"
+    alt="Firebase showing desired and reported fan values set to 100"
+    width="700"
+  />
+</p>
+
+<p align="center">
+  <em>Firebase desired and reported values are both updated to 100.</em>
+</p>
+
 ---
 ## 🔍 Static Code Analysis
 
