@@ -2,3 +2,5 @@
 include/secrets.hBCA152_ESP32_SmartFan/
 *.zip
 BCA152_ESP32_SmartFan/
+.vscode/
+sdkconfig.az-delivery-devkit-v4.old
