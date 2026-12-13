@@ -17,7 +17,7 @@ An IoT-based fan controller that lets users adjust fan levels through physical b
 </div>
 
 ---
-## 📖 Project Overview
+## Project Overview
 
 The **Voice-Controlled Smart Fan** is an IoT project developed using an ESP32-WROOM-32 (AZ-Delivery DevKit V4).
 
@@ -30,7 +30,7 @@ Firebase Realtime Database serves as the communication bridge between the ESP32 
 This project is based on Chapter 12 of *Internet of Things with ESP32* by Packt Publishing. The original cloud implementation was adapted to use Firebase and browser speech recognition instead of AWS IoT Core, Lambda, and Alexa.
 
 
-### 🔄 Original Book vs. This Project
+### Original Book vs. This Project
 
 | Original Book | This Project |
 |---|---|
@@ -39,7 +39,7 @@ This project is based on Chapter 12 of *Internet of Things with ESP32* by Packt 
 | Lambda and Alexa skill | Web interface with browser speech recognition |
 | Logic converter and three relays | Relay modules connected directly to ESP32 GPIO pins |
 
-### ☁️ Firebase Data Structure
+### Firebase Data Structure
 
 The system uses two database paths to keep the fan command and actual device status organized:
 
@@ -49,16 +49,16 @@ The system uses two database paths to keep the fan command and actual device sta
 | `/fan/reported` | Stores the fan level reported by the ESP32 |
 
 ---
-## ✨ Features
+## Features
 
-- 🎛️ **Button Control** – Select Off, Low (33%), Normal (66%), or High (100%).
-- 🌐 **Web Control** – Change fan speed through a browser-based interface.
-- 🎤 **Voice Control** – Use browser voice recognition to select fan speed.
-- ☁️ **Firebase Integration** – Synchronize commands and fan status.
-- ⚙️ **FreeRTOS** – Manage button reading, fan control, and cloud communication through separate tasks.
+- **Button Control** – Select Off, Low (33%), Normal (66%), or High (100%).
+- **Web Control** – Change fan speed through a browser-based interface.
+- **Voice Control** – Use browser voice recognition to select fan speed.
+- **Firebase Integration** – Synchronize commands and fan status.
+- **FreeRTOS** – Manage button reading, fan control, and cloud communication through separate tasks.
 
 ---
-## 🎯 Project Objectives
+## Project Objectives
 
 - Develop an ESP32-based fan control system using ESP-IDF.
 - Apply FreeRTOS tasks and queues for organized firmware execution.
@@ -69,7 +69,7 @@ The system uses two database paths to keep the fan command and actual device sta
 - Practice embedded-system debugging and IoT integration.
 
 ---
-## 🏗️ System Architecture
+## System Architecture
 
 The system consists of four main components: physical buttons, ESP32 firmware, relay modules, and a web application connected through Firebase.
 
@@ -109,7 +109,7 @@ flowchart TD
 > Only one speed relay is intended to be active at a time.
 
 ---
-## ⚙️ FreeRTOS Architecture
+## FreeRTOS Architecture
 
 The project uses three FreeRTOS tasks to separate button handling, fan control, and cloud communication. This allows the physical controls to remain responsive even while the ESP32 communicates with Firebase.
 
@@ -125,7 +125,7 @@ flowchart LR
     PQ --> CT
     WE[Wi-Fi Event Handler] -->|WIFI_UP_BIT| CT
 ```
-### 📋 FreeRTOS Tasks
+### FreeRTOS Tasks
 
 | Task | Priority | Stack Size | Responsibility |
 |---|---:|---:|---|
@@ -146,7 +146,7 @@ flowchart LR
   <em>Actual hardware setup of the ESP32 Smart Fan Controller.</em>
 </p>
 
-## 🔌 Hardware Components
+## Hardware Components
 
 All components were assembled and tested using actual hardware. No simulation was used.
 
@@ -162,7 +162,7 @@ All components were assembled and tested using actual hardware. No simulation wa
 > **Power Configuration:** Both relay modules receive power through the ESP32 VIN pin. All components share a common GND connection.
 
 
-### 📍 GPIO Pin Configuration
+### GPIO Pin Configuration
 
 | ESP32 Pin | Connection | Function |
 |---|---|---|
@@ -178,7 +178,7 @@ All components were assembled and tested using actual hardware. No simulation wa
 
 ---
 
-## 🧩 Task Design
+## Task Design
 
 Each FreeRTOS task has a specific responsibility.
 
@@ -192,7 +192,7 @@ Each FreeRTOS task has a specific responsibility.
 
 ---
 
-## 🔄 Inter-Task Communication
+## Inter-Task Communication
 
 FreeRTOS queues and an event group allow tasks to exchange commands and connection status.
 
@@ -205,7 +205,7 @@ FreeRTOS queues and an event group allow tasks to exchange commands and connecti
 > This keeps button handling, fan control, and cloud communication separate.
 
 ---
-## 🔁 State Machine
+## State Machine
 
 The system uses fan states to determine which relay should be activated.
 
@@ -235,7 +235,7 @@ stateDiagram-v2
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 The project is located in `ch12/smart_fan/`, which contains the ESP32 firmware, Firebase configuration, web interface, and supporting files.
 
@@ -271,7 +271,7 @@ ESP32_SmartFan/
 ```
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Requirements
 
@@ -331,7 +331,7 @@ The relay modules are powered through the ESP32 VIN pin, with a shared GND conne
 
 ---
 
-## 🛠️ Building the Project
+## Building the Project
 
 Open the project folder in Visual Studio Code with PlatformIO installed.
 
@@ -376,7 +376,7 @@ Sign in using the Firebase web account to control the fan through the web button
 
 ---
 
-## 📸 Project Documentation
+## Project Documentation
 
 ### 1. Button 1 – Fan Speed 0
 
@@ -514,7 +514,7 @@ This test verifies that pressing Button 4 sets the fan speed to 100 and updates 
   <em>Firebase desired and reported values are both updated to 100.</em>
 </p>
 
-### 🌐 Web Dashboard
+### Web Dashboard
 
 <p align="center">
   <img
@@ -529,14 +529,14 @@ This test verifies that pressing Button 4 sets the fan speed to 100 and updates 
 </p>
 ---
 
-## 🔍 Static Code Analysis
+## Static Code Analysis
 
 No static code analysis results are currently documented for this project.
 
 The firmware was built using PlatformIO and ESP-IDF.
 
 ---
-## ✅ Functional Verification
+## Functional Verification
 
 The following tests were performed based on the project's hardware testing records.
 
@@ -554,7 +554,7 @@ The following tests were performed based on the project's hardware testing recor
 **Note:** Testing verified relay switching and control behavior. No actual fan or mains voltage was connected.
 
 ---
-## 🛠️ Engineering Decisions
+## Engineering Decisions
 
 | Decision | Reason |
 |---|---|
@@ -567,7 +567,7 @@ The following tests were performed based on the project's hardware testing recor
 
 ---
 
-## ⚠️ Limitations
+## Limitations
 
 - **No Alexa integration:** Voice control is available through the browser only.
 - **Browser compatibility:** Voice recognition is intended for supported browsers such as Chrome and Edge.
@@ -577,7 +577,7 @@ The following tests were performed based on the project's hardware testing recor
 
 ---
 
-## 🚀 Future Improvements
+## Future Improvements
 
 Possible improvements for future development include:
 
@@ -590,7 +590,7 @@ Possible improvements for future development include:
 
 ---
 
-## 📚 References and Acknowledgments
+## References and Acknowledgments
 
 ### References
 
