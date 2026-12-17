@@ -161,7 +161,6 @@ All components were assembled and tested using actual hardware. No simulation wa
 
 > **Power Configuration:** Both relay modules receive power through the ESP32 VIN pin. All components share a common GND connection.
 
-
 ### GPIO Pin Configuration
 
 | ESP32 Pin | Connection | Function |
