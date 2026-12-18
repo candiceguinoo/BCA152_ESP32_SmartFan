@@ -596,13 +596,14 @@ The screenshot below shows the successful execution of static code analysis usin
   <img
     src="https://github.com/user-attachments/assets/f98d7310-b73e-414b-b8cf-470a3d4b84ca"
     alt="Cppcheck static code analysis results"
-    width="850"
+    width="450"
   />
 </p>
 
 <p align="center">
-  <em>Successful static code analysis using PlatformIO and Cppcheck.</em>
+  <em>Figure: Successful static code analysis using PlatformIO and Cppcheck.</em>
 </p>
+
 ---
 ## Functional Verification
 
@@ -673,6 +674,4 @@ Possible improvements for future development include:
 
 This project was based on Chapter 12 of *Internet of Things with ESP32* by Packt Publishing.
 
-AI assistants, including Claude and ChatGPT, were used for assistance with debugging, understanding concepts, and preparing the project documentation.
-
-All hardware connections, implementation, and testing were performed by the student.
+AI assistance (Claude, by Anthropic, and ChatGPT, by OpenAI) was used for setup guidance, code review, troubleshooting, and documentation drafting. The hardware implementation, testing, and results are my own.
