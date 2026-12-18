@@ -561,16 +561,48 @@ The screenshot below shows the successful execution of all 10 native unit tests.
 </p>
 
 <p align="center">
-  <em>Figure: Successful execution of all 10 host-native unit tests.</em>
+  <em>Successful execution of all 10 host-native unit tests.</em>
 </p>
 
 ---
+
 ## Static Code Analysis
 
-No static code analysis results are currently documented for this project.
+Static code analysis is performed using PlatformIO's `pio check` command with Cppcheck to identify potential coding issues, unused functions, and code quality concerns.
 
-The firmware was built using PlatformIO and ESP-IDF.
+Run the analysis using:
 
+```powershell
+pio check -e az-delivery-devkit-v4
+```
+
+### Analysis Results
+
+**Recorded Result: Static code analysis completed successfully with 0 high, 0 medium, and 3 low-severity findings.**
+
+| Metric | Result |
+|:---|:---:|
+| Analysis Tool | Cppcheck |
+| High Severity | 0 |
+| Medium Severity | 0 |
+| Low Severity | 3 |
+| Overall Status | PASSED |
+
+### Analysis Evidence
+
+The screenshot below shows the successful execution of static code analysis using Cppcheck.
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/f98d7310-b73e-414b-b8cf-470a3d4b84ca"
+    alt="Cppcheck static code analysis results"
+    width="850"
+  />
+</p>
+
+<p align="center">
+  <em>Successful static code analysis using PlatformIO and Cppcheck.</em>
+</p>
 ---
 ## Functional Verification
 
