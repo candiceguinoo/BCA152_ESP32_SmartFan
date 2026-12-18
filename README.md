@@ -528,6 +528,43 @@ This test verifies that pressing Button 4 sets the fan speed to 100 and updates 
 </p>
 ---
 
+## Unit Testing
+
+Host-native unit tests are used to verify hardware-independent application logic without requiring the physical ESP32.
+
+Run the tests using:
+
+```powershell
+pio test -e native
+```
+
+The project includes 10 test cases covering fan control and cloud-related logic:
+
+| Test Suite | Test Cases | Coverage |
+|:---|:---:|:---|
+| `test_fan` | 4 | Fan level normalization, button level mapping, relay level mapping, and fan level validation |
+| `test_fan` (Cloud) | 6 | JSON string extraction, token and expiration value retrieval, missing keys, invalid JSON, output buffer validation, and empty values |
+| **Total** | **10** | **All tests passed** |
+
+### Test Results
+
+**Recorded Result: 10 test cases passed successfully.**
+
+The screenshot below shows the successful execution of all 10 native unit tests.
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/2341af00-0441-496d-9d6e-eabb337e299b"
+    alt="Terminal output showing all 10 native unit tests passing"
+    width="850"
+  />
+</p>
+
+<p align="center">
+  <em>Figure: Successful execution of all 10 host-native unit tests.</em>
+</p>
+
+---
 ## Static Code Analysis
 
 No static code analysis results are currently documented for this project.
